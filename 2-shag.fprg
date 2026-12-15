@@ -4,25 +4,71 @@
         <attribute name="name" value="2-shag"/>
         <attribute name="authors" value="Baxtiyorov-Kamronbek"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-15 03:34:39 "/>
+        <attribute name="saved" value="2026-12-15 03:58:44 "/>
         <attribute name="created" value="QmF4dGl5b3Jvdi1LYW1yb25iZWs7UEMtMDk7MjAyNi0xMi0xNTsiMDM6MTM6NTQgIjszNTMz"/>
-        <attribute name="edited" value="QmF4dGl5b3Jvdi1LYW1yb25iZWs7UEMtMDk7MjAyNi0xMi0xNTsiMDM6MzQ6MzkgIjsxOzM2NDc="/>
+        <attribute name="edited" value="QmF4dGl5b3Jvdi1LYW1yb25iZWs7UEMtMDk7MjAyNi0xMi0xNTsiMDM6NTg6NDQgIjsyOzM2NTA="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
             <declare name="days, temp, total" type="Integer" array="False" size=""/>
             <declare name="avg" type="Real" array="False" size=""/>
+            <declare name="high, low" type="Integer" array="False" size=""/>
             <assign variable="total" expression="0"/>
             <input variable="days"/>
+            <assign variable="temp" expression="0"/>
+            <while expression="temp&lt;-50 or temp&gt;50">
+                <output expression="&quot;dney doljno bit ot 1 do 31&quot;" newline="True"/>
+                <input variable="days"/>
+            </while>
             <input variable="temp"/>
+            <while expression="temp&lt;-50 or temp&gt;50">
+                <output expression="&quot;dney doljno bit ot 1 do 31&quot;" newline="True"/>
+                <input variable="temp"/>
+            </while>
             <assign variable="total" expression="total+temp"/>
+            <assign variable="high" expression="temp"/>
+            <assign variable="low" expression="temp"/>
             <input variable="temp"/>
+            <while expression="temp&lt;-50 or temp&gt;50">
+                <output expression="&quot;dney doljno bit ot 1 do 31&quot;" newline="True"/>
+                <input variable="temp"/>
+            </while>
             <assign variable="total" expression="total+temp"/>
+            <if expression="temp&gt;high">
+                <then>
+                    <assign variable="high" expression="temp"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="temp&gt;high">
+                <then>
+                    <assign variable="low" expression="temp"/>
+                </then>
+                <else/>
+            </if>
             <input variable="temp"/>
+            <while expression="temp&lt;-50 or temp&gt;50">
+                <output expression="&quot;dney doljno bit ot 1 do 31&quot;" newline="True"/>
+                <input variable="temp"/>
+            </while>
             <assign variable="total" expression="total+temp"/>
+            <if expression="temp&gt;high">
+                <then>
+                    <assign variable="high" expression="temp"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="temp&gt;high">
+                <then>
+                    <assign variable="low" expression="temp"/>
+                </then>
+                <else/>
+            </if>
             <assign variable="avg" expression="total/days"/>
             <output expression="&quot;srednaya:&quot; &amp; avg" newline="True"/>
+            <output expression="&quot;max:&quot; &amp; avg" newline="True"/>
+            <output expression="&quot;min:&quot; &amp; low" newline="True"/>
         </body>
     </function>
 </flowgorithm>
