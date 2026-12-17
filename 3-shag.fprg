@@ -4,10 +4,10 @@
         <attribute name="name" value="2-shag"/>
         <attribute name="authors" value="Baxtiyorov-Kamronbek"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-16 10:41:38 PM"/>
+        <attribute name="saved" value="2026-12-17 04:11:56 "/>
         <attribute name="created" value="QmF4dGl5b3Jvdi1LYW1yb25iZWs7UEMtMDk7MjAyNi0xMi0xNTsiMDM6MTM6NTQgIjszNTMz"/>
-        <attribute name="edited" value="QmF4dGl5b3Jvdi1LYW1yb25iZWs7UEMtMDk7MjAyNi0xMi0xNTsiMDM6NTg6NDQgIjsyOzM2NTA="/>
         <attribute name="edited" value="VXNlcjtERVNLVE9QLVEwQTVGNk87MjAyNi0xMi0xNjsxMDo0MTozOCBQTTs0OzI4NDA="/>
+        <attribute name="edited" value="QmF4dGl5b3Jvdi1LYW1yb25iZWs7UEMtMDk7MjAyNi0xMi0xNzsiMDQ6MTE6NTYgIjszOzM2NDY="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
@@ -18,15 +18,17 @@
             <declare name="day, frosty, warmest" type="Integer" array="False" size=""/>
             <assign variable="total" expression="0"/>
             <assign variable="frosty" expression="0"/>
+            <output expression="&quot;skolko dney?&quot;" newline="True"/>
             <input variable="days"/>
             <while expression="days &lt; 1 or days &gt; 31">
                 <output expression="&quot;dney doljno bit ot 1 do 31&quot;" newline="True"/>
                 <input variable="days"/>
             </while>
             <for variable="day" start="1" end="days" direction="inc" step="1">
+                <output expression="&quot;kakaya temperatura&quot;" newline="True"/>
                 <input variable="temp"/>
                 <while expression="temp&lt;-50 or temp&gt;50">
-                    <output expression="&quot;dney doljno bit ot 1 do 31&quot;" newline="True"/>
+                    <output expression="&quot;takoy temperaturi ne bivaet&quot;" newline="True"/>
                     <input variable="temp"/>
                 </while>
                 <assign variable="total" expression="total+temp"/>
@@ -59,7 +61,6 @@
                     <else/>
                 </if>
             </for>
-            <assign variable="total" expression="0"/>
             <assign variable="avg" expression="total/days"/>
             <output expression="&quot;&#1057;&#1088;&#1077;&#1076;&#1085;&#1103;&#1103;: &quot; &amp; avg" newline="True"/>
             <output expression="&quot;&#1052;&#1072;&#1082;&#1089;: &quot; &amp; high" newline="True"/>
